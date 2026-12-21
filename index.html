@@ -16,16 +16,17 @@
       --pathaneer: none;
       --karupatti: url("https://commons.wikimedia.org/wiki/Special:FilePath/Palmyra_Jaggery_of_Tamilnadu.jpg?width=900");
       --kizhangu: url("https://commons.wikimedia.org/wiki/Special:FilePath/Palm_root-edible%2CTamilNadu215.JPG?width=900");
-      --juice: none;
-      --shop: none;
-      --j1: none;
-      --j2: none;
-      --j3: none;
-      --j4: none;
-      --j5: none;
-      --j6: none;
-      --j7: none;
-      --j8: none;
+      --juice: url("images/juice.jpg");
+      --shop: url("images/shop.jpg");
+      --j1: url("images/nungu-juice.jpg");;
+      --j2: url("images/nungu-milkshake.jpg");
+      --j3: url("images/rose-milk.jpg");
+      --j4: url("images/lemon-juice.jpg");
+      --j5: nurl("images/pathaneer-drink.jpg");
+      --j6:  url("images/special-mix.jpg");
+      --j7: url("images/karupatti-milk.jpg");
+      --j8: url("images/karupatti-coffee.jpg");
+
       --dg: #133d26;
       --leaf: #3f7d32;
       --cream: #fbf6e6;
@@ -228,11 +229,17 @@
     }
 
     /* ---------- Photo boxes ---------- */
-    .ph {
+      .ph {
       height: 200px;
       position: relative;
-      background: var(--i) center/cover,linear-gradient(150deg,var(--leaf),var(--brown));
+      background-image:
+        var(--i),
+        linear-gradient(150deg,var(--leaf),var(--brown));
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
     }
+
 
     .ph span {
       position: absolute;
@@ -318,17 +325,44 @@
       text-decoration: underline;
     }
 
-    .float {
+    /* FLOATING SOCIAL MEDIA BUTTONS */
+
+    .social-float {
       position: fixed;
       right: 18px;
       bottom: 18px;
-      z-index: 10;
-      background: #1f8f4e;
-      color: #fff;
-      padding: 12px 20px;
-      border-radius: 40px;
-      font-weight: 700;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
+
+    .social-btn {
+      padding: 11px 20px;
+      border-radius: 30px;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 4px 12px #0003;
+      transition: 0.3s;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .whatsapp {
+      background: #25D366;
+    }
+
+    .instagram {
+      background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+    }
+
+    .facebook {
+      background: #1877F2;
+    }
+
 
     /* ---------- Mobile and tablet view ---------- */
     @media(max-width:1000px) {
@@ -627,14 +661,38 @@
         <br>
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tamil+Nadu" target="_blank" rel="noopener">Get Directions</a>
       </div>
-      <iframe title="Shop location map" loading="lazy" src="https://www.google.com/maps?q=Tamil+Nadu&amp;output=embed"></iframe>
+     <iframe
+    src="YOUR_GOOGLE_MAPS_EMBED_LINK"
+    width="100%"
+    height="320"
+    style="border:0; border-radius:20px;"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+</iframe>
     </section>
 
     <!-- CONTACT -->
     <section id="contact" class="dark">
       <h2>Contact Us</h2>
       <p><b>LS Juice Shop</b><br>Address: [Door no., street, town, PIN], Tamil Nadu<br>Open: 8:00 AM – 8:00 PM, all days (sample)<br>Phone: <a href="tel:+910000000000">+91 00000 00000</a></p>
-      <p>WhatsApp: +91 00000 00000<br>Instagram: <a href="https://instagram.com/your_shop_id">@your_shop_id</a></p>
+      <p>
+    WhatsApp:
+    <a href="https://wa.me/91YOURNUMBER">Chat with us</a>
+    <br>
+
+    Instagram:
+    <a href="https://www.instagram.com/YOUR_INSTAGRAM_ID/">
+        Follow us on Instagram
+    </a>
+    <br>
+
+    Facebook:
+    <a href="https://www.facebook.com/YOUR_FACEBOOK_PAGE">
+        Follow us on Facebook
+    </a>
+</p>
+
       <br>
       <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20from%20LS%20Juice%20Shop" target="_blank" rel="noopener">WhatsApp Order</a>
     </section>
@@ -674,6 +732,35 @@
       </div>
       <p style="margin-top:30px;font-size:.8rem">© 2026 LS Juice Shop. All rights reserved.<br>Photos from Wikimedia Commons (author and licence on each file page): <a href="https://commons.wikimedia.org/wiki/File:Chestnut_in_Guntur.jpg">nungu</a>, <a href="https://commons.wikimedia.org/wiki/File:Palmyra_palm_fruits_on_sale_01.jpg">market</a>, <a href="https://commons.wikimedia.org/wiki/File:A_bunch_of_young_palmyra_fruit_%28%E0%AE%A8%E0%AF%81%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%81%29.jpg">fruit</a>, <a href="https://commons.wikimedia.org/wiki/File:Asian_palmyra_%28Borassus_flabellifer%29.JPG">farm</a>, <a href="https://commons.wikimedia.org/wiki/File:Palmyra_Jaggery_of_Tamilnadu.jpg">karupatti</a>, <a href="https://commons.wikimedia.org/wiki/File:Palm_root-edible%2CTamilNadu215.JPG">kizhangu</a>.</p>
     </footer>
-    <a class="float" href="https://wa.me/910000000000?text=Hello" target="_blank" rel="noopener">WhatsApp</a>
-  </body>
+    <!-- FLOATING SOCIAL MEDIA BUTTONS -->
+
+<div class="social-float">
+
+    <!-- WhatsApp -->
+    <a class="social-btn whatsapp"
+       href="https://wa.me/91YOURNUMBER"
+       target="_blank"
+       rel="noopener">
+       WhatsApp
+    </a>
+
+    <!-- Instagram -->
+    <a class="social-btn instagram"
+       href="https://www.instagram.com/YOUR_INSTAGRAM_ID/"
+       target="_blank"
+       rel="noopener">
+       Instagram
+    </a>
+
+    <!-- Facebook -->
+    <a class="social-btn facebook"
+       href="https://www.facebook.com/YOUR_FACEBOOK_PAGE"
+       target="_blank"
+       rel="noopener">
+       Facebook
+    </a>
+
+</div>
+
+</body>
 </html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>LS Juice Shop | Nungu, Pathaneer, Karupatti &amp; Fresh Juices</title>
+    <meta name="description" content="Fresh nungu, pathaneer, karupatti, panangkizhangu and palm-based juices from LS Juice Shop, Tamil Nadu.">
+    <style>
+    :root {
+      /* ===== PHOTOS: replace any "none" with url("your-photo.jpg") ===== */
+      --nungu: url("https://commons.wikimedia.org/wiki/Special:FilePath/Chestnut_in_Guntur.jpg?width=900");
+      --market: url("https://commons.wikimedia.org/wiki/Special:FilePath/Palmyra_palm_fruits_on_sale_01.jpg?width=900");
+      --fruit: url("https://commons.wikimedia.org/wiki/Special:FilePath/A_bunch_of_young_palmyra_fruit_%28%E0%AE%A8%E0%AF%81%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%81%29.jpg?width=900");
+      --farm: url("https://commons.wikimedia.org/wiki/Special:FilePath/Asian_palmyra_%28Borassus_flabellifer%29.JPG?width=900");
+      --farmer: none;
+      --pathaneer: none;
+      --karupatti: url("https://commons.wikimedia.org/wiki/Special:FilePath/Palmyra_Jaggery_of_Tamilnadu.jpg?width=900");
+      --kizhangu: url("https://commons.wikimedia.org/wiki/Special:FilePath/Palm_root-edible%2CTamilNadu215.JPG?width=900");
+      --juice: none;
+      --shop: none;
+      --j1: none;
+      --j2: none;
+      --j3: none;
+      --j4: none;
+      --j5: none;
+      --j6: none;
+      --j7: none;
+      --j8: none;
+      --dg: #133d26;
+      --leaf: #3f7d32;
+      --cream: #fbf6e6;
+      --brown: #6b3f1d;
+      --gold: #f2b526;
+      --orange: #f6a55a;
+    }
+
+    /* ---------- Basic reset and text styles ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font: 16px/1.65 system-ui,"Noto Sans Tamil",Latha,sans-serif;
+      background: var(--cream);
+      color: #2b2a20;
+    }
+
+    h1,h2,h3 {
+      font-family: Georgia,"Noto Serif Tamil",serif;
+      line-height: 1.2;
+      color: var(--dg);
+    }
+
+    h1 {
+      font-size: clamp(2.3rem,6vw,4.2rem);
+    }
+
+    h2 {
+      font-size: clamp(1.8rem,4vw,2.6rem);
+      margin-bottom: 14px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,#m:focus-visible+label {
+      outline: 3px solid var(--orange);
+    }
+
+    /* ---------- Header and navigation ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 9;
+      background: var(--dg);
+      color: var(--cream);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 4vw;
+    }
+
+    .logo {
+      font: 700 1.35rem Georgia,serif;
+      color: var(--gold);
+    }
+
+    .logo small {
+      display: block;
+      font: italic .75rem Georgia;
+      color: var(--cream);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: .92rem;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    #m {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .burger {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* ---------- Page sections and buttons ---------- */
+    section {
+      padding: 70px 6vw;
+    }
+
+    .alt {
+      background: #eef0d5;
+    }
+
+    .dark {
+      background: var(--dg);
+      color: var(--cream);
+    }
+
+    .dark h2 {
+      color: var(--gold);
+    }
+
+    .lead {
+      max-width: 65ch;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dg)!important;
+      font-weight: 700;
+      padding: 11px 24px;
+      border-radius: 40px;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      background: var(--orange);
+      transform: translateY(-3px);
+    }
+
+    .line {
+      background: transparent;
+      border: 2px solid var(--leaf);
+    }
+
+    /* ---------- Layouts and product cards ---------- */
+    .two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 22px;
+    }
+
+    .big {
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    }
+
+    .card {
+      background: #fffdf5;
+      color: #2b2a20;
+      border-radius: 22px;
+      overflow: hidden;
+      border-bottom: 5px solid var(--leaf);
+      display: flex;
+      flex-direction: column;
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 30px #133d2633;
+    }
+
+    .body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .body .btn {
+      margin-top: auto;
+      text-align: center;
+    }
+
+    .price {
+      align-self: flex-start;
+      background: var(--brown);
+      color: #fff;
+      padding: 3px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    /* ---------- Photo boxes ---------- */
+    .ph {
+      height: 200px;
+      position: relative;
+      background: var(--i) center/cover,linear-gradient(150deg,var(--leaf),var(--brown));
+    }
+
+    .ph span {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: #133d26d9;
+      color: #fff;
+      padding: 3px 12px;
+      border-radius: 12px;
+      font-size: .85rem;
+    }
+
+    .arch {
+      height: 430px;
+      border-radius: 220px 220px 20px 20px;
+      border: 6px solid var(--gold);
+    }
+
+    .round {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 6px solid var(--cream);
+      margin: -110px 0 0 auto;
+    }
+
+    /* ---------- Price table, gallery and map ---------- */
+    .tbl {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      background: #fffdf5;
+    }
+
+    th,td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #ddd3b4;
+    }
+
+    th {
+      background: var(--brown);
+      color: #fff;
+    }
+
+    .gal .ph {
+      border-radius: 18px;
+      transition: .3s;
+    }
+
+    .gal .ph:hover {
+      transform: scale(1.04);
+    }
+
+    iframe {
+      width: 100%;
+      height: 320px;
+      border: 0;
+      border-radius: 20px;
+    }
+
+    /* ---------- Footer and floating WhatsApp button ---------- */
+    footer {
+      background: #0c2a19;
+      color: var(--cream);
+      padding: 45px 6vw;
+    }
+
+    footer h3 {
+      color: var(--gold);
+    }
+
+    footer a {
+      display: block;
+    }
+
+    footer p a {
+      display: inline;
+      text-decoration: underline;
+    }
+
+    .float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 10;
+      background: #1f8f4e;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 40px;
+      font-weight: 700;
+    }
+
+    /* ---------- Mobile and tablet view ---------- */
+    @media(max-width:1000px) {
+      .burger {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+      }
+
+      #m:checked~nav {
+        display: flex;
+      }
+
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none!important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+
+    }
+
+    </style>
+  </head>
+  <body>
+
+    <!-- HEADER -->
+    <header>
+      <a class="logo" href="#home">LS JUICE SHOP<small>Taste the Nature, Feel the Tradition</small></a>
+      <input type="checkbox" id="m" aria-label="Open menu">
+      <label class="burger" for="m">☰</label>
+      <nav><a href="#home">Home</a><a href="#about">About Us</a><a href="#products">Our Products</a><a href="#juices">Fresh Juices</a><a href="#raw">Raw Products</a><a href="#gallery">Gallery</a><a href="#location">Location</a><a href="#contact">Contact Us</a><a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20from%20your%20menu" target="_blank" rel="noopener">Order Now</a></nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="two">
+      <div>
+        <h1>Discover the Natural Taste of Palm</h1>
+        <p class="lead">Fresh Nungu, Natural Pathaneer, Traditional Karupatti and Healthy Panangkizhangu – Bringing the Goodness of Palm Trees to Your Life.</p>
+        <a class="btn" href="#products">Explore Our Products</a>
+        <a class="btn line" href="#location">Visit Our Shop</a>
+        <p style="margin-top:24px;color:var(--brown);font-weight:700">100% Natural Taste | Traditional Products | Fresh &amp; Refreshing</p>
+      </div>
+      <div>
+        <div class="ph arch" style="--i:var(--fruit)" role="img" aria-label="Palmyra fruit"><span>Palmyra fruit</span></div>
+        <div class="ph round" style="--i:var(--nungu)" role="img" aria-label="நுங்கு"><span>நுங்கு</span></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="dark two">
+      <div>
+        <h2>About LS Juice Shop</h2>
+        <p>Welcome to LS Juice Shop! We believe in bringing the natural goodness of traditional palm tree products to everyone. Our shop focuses on fresh Nungu, natural Pathaneer, traditional Karupatti and seasonal Panangkizhangu.</p>
+        <br>
+        <p>Our goal is to provide refreshing drinks and traditional natural products while celebrating the heritage of Tamil Nadu.</p>
+        <br>
+        <p>Every product represents nature, tradition and the happiness of enjoying something fresh.</p>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="ph " style="--i:var(--farm)" role="img" aria-label="Palm trees"><span>Palm trees</span></div>
+        <div class="ph " style="--i:var(--farmer)" role="img" aria-label="Our palm farmers"><span>Our palm farmers</span></div>
+        <div class="ph " style="--i:var(--market)" role="img" aria-label="Fresh Nungu"><span>Fresh Nungu</span></div>
+        <div class="ph " style="--i:var(--juice)" role="img" aria-label="Juice making"><span>Juice making</span></div>
+      </div>
+    </section>
+
+    <!-- MAIN PRODUCTS -->
+    <section id="products">
+      <h2>Our Main Products</h2>
+      <p class="lead">Four gifts of the palmyra, Tamil Nadu's state tree. Prices shown are samples.</p>
+      <div class="grid big">
+        <article class="card">
+          <div class="ph " style="--i:var(--nungu)" role="img" aria-label="நுங்கு – Nungu"><span>நுங்கு – Nungu</span></div>
+          <div class="body">
+            <h3>நுங்கு – Nungu (Ice Apple)</h3>
+            <p>Fresh and naturally refreshing Nungu, carefully selected to provide a delicious traditional experience.</p>
+            <ul>
+              <li>High water content, a cooling summer treat</li>
+              <li>Soft, mildly sweet jelly</li>
+              <li>No added sugar when eaten fresh</li>
+            </ul>
+            <span class="price">₹60 / 6 pieces</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20%E0%AE%A8%E0%AF%81%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%81%20%E2%80%93%20Nungu%20%28Ice%20Apple%29" target="_blank" rel="noopener">Buy now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--pathaneer)" role="img" aria-label="பதநீர் – Pathaneer"><span>பதநீர் – Pathaneer</span></div>
+          <div class="body">
+            <h3>பதநீர் – Pathaneer (Palm Nectar)</h3>
+            <p>Enjoy the traditional taste of fresh Pathaneer, a naturally sweet palm-based drink.</p>
+            <ul>
+              <li>Best enjoyed fresh and chilled</li>
+              <li>Collected from the palm in season</li>
+            </ul>
+            <span class="price">₹30 / glass · ₹120 / litre</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20%E0%AE%AA%E0%AE%A4%E0%AE%A8%E0%AF%80%E0%AE%B0%E0%AF%8D%20%E2%80%93%20Pathaneer%20%28Palm%20Nectar%29" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--karupatti)" role="img" aria-label="கருப்பட்டி – Karupatti"><span>கருப்பட்டி – Karupatti</span></div>
+          <div class="body">
+            <h3>கருப்பட்டி – Karupatti (Palm Jaggery)</h3>
+            <p>Traditional palm jaggery with rich natural sweetness, perfect for traditional recipes and healthy lifestyle choices.</p>
+            <ul>
+              <li>Deep, earthy sweetness</li>
+              <li>Lovely in coffee, milk and payasam</li>
+            </ul>
+            <span class="price">₹400 / kg</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20%E0%AE%95%E0%AE%B0%E0%AF%81%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF%20%E2%80%93%20Karupatti%20%28Palm%20Jaggery%29" target="_blank" rel="noopener">Buy now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--kizhangu)" role="img" aria-label="பனங்கிழங்கு – Panangkizhangu"><span>பனங்கிழங்கு – Panangkizhangu</span></div>
+          <div class="body">
+            <h3>பனங்கிழங்கு – Panangkizhangu (Palm Sprout)</h3>
+            <p>Enjoy the traditional taste of Panangkizhangu, a seasonal delicacy from the palmyra palm.</p>
+            <ul>
+              <li>A fibre-rich traditional snack</li>
+              <li>Delicious boiled, with a pinch of salt and pepper</li>
+            </ul>
+            <span class="price">₹80 / 10 pieces</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20%E0%AE%AA%E0%AE%A9%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%B4%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%81%20%E2%80%93%20Panangkizhangu%20%28Palm%20Sprout%29" target="_blank" rel="noopener">Buy now</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- JUICES -->
+    <section id="juices" class="alt">
+      <h2>Fresh Juice Collection</h2>
+      <p class="lead">Prepared at our counter with traditional palm products. Sample prices per glass or cup.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="ph " style="--i:var(--j1)" role="img" aria-label="Nungu Juice"><span>Nungu Juice</span></div>
+          <div class="body">
+            <h3>Nungu Juice</h3>
+            <p>Chilled and light, with soft nungu pieces.</p>
+            <span class="price">₹50</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Nungu%20Juice" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--j2)" role="img" aria-label="Nungu Milkshake"><span>Nungu Milkshake</span></div>
+          <div class="body">
+            <h3>Nungu Milkshake</h3>
+            <p>Creamy milk blended with fresh nungu.</p>
+            <span class="price">₹80</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Nungu%20Milkshake" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--j3)" role="img" aria-label="Nungu Rose Milk"><span>Nungu Rose Milk</span></div>
+          <div class="body">
+            <h3>Nungu Rose Milk</h3>
+            <p>Rose-scented milk with tender nungu.</p>
+            <span class="price">₹70</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Nungu%20Rose%20Milk" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--j4)" role="img" aria-label="Nungu Lemon Juice"><span>Nungu Lemon Juice</span></div>
+          <div class="body">
+            <h3>Nungu Lemon Juice</h3>
+            <p>Zesty lemon meets cooling nungu.</p>
+            <span class="price">₹45</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Nungu%20Lemon%20Juice" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--j5)" role="img" aria-label="Pathaneer Fresh Drink"><span>Pathaneer Fresh Drink</span></div>
+          <div class="body">
+            <h3>Pathaneer Fresh Drink</h3>
+            <p>Sweet palm nectar, served cool.</p>
+            <span class="price">₹30</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Pathaneer%20Fresh%20Drink" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--j6)" role="img" aria-label="Nungu Special Mix"><span>Nungu Special Mix</span></div>
+          <div class="body">
+            <h3>Nungu Special Mix</h3>
+            <p>Our house blend of nungu, pathaneer and more.</p>
+            <span class="price">₹90</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Nungu%20Special%20Mix" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--j7)" role="img" aria-label="Karupatti Milk"><span>Karupatti Milk</span></div>
+          <div class="body">
+            <h3>Karupatti Milk</h3>
+            <p>Warm milk sweetened with palm jaggery.</p>
+            <span class="price">₹40</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Karupatti%20Milk" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--j8)" role="img" aria-label="Karupatti Coffee"><span>Karupatti Coffee</span></div>
+          <div class="body">
+            <h3>Karupatti Coffee</h3>
+            <p>Strong coffee with karupatti depth.</p>
+            <span class="price">₹35</span>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Karupatti%20Coffee" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RAW PRODUCTS -->
+    <section id="raw" class="dark">
+      <h2>Fresh Raw Palm Products – Direct from Nature</h2>
+      <p class="lead">Enjoy a glass at the shop, or take the raw produce home.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="ph " style="--i:var(--market)" role="img" aria-label="Fresh Raw Nungu"><span>Fresh Raw Nungu</span></div>
+          <div class="body">
+            <h3>Fresh Raw Nungu</h3>
+            <p>Sold per piece or per packet.</p>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Fresh%20Raw%20Nungu" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--pathaneer)" role="img" aria-label="Fresh Pathaneer"><span>Fresh Pathaneer</span></div>
+          <div class="body">
+            <h3>Fresh Pathaneer</h3>
+            <p>Sold per litre.</p>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Fresh%20Pathaneer" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--karupatti)" role="img" aria-label="Karupatti"><span>Karupatti</span></div>
+          <div class="body">
+            <h3>Karupatti</h3>
+            <p>Sold 250 g, 500 g or 1 kg.</p>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Karupatti" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph " style="--i:var(--kizhangu)" role="img" aria-label="Panangkizhangu"><span>Panangkizhangu</span></div>
+          <div class="body">
+            <h3>Panangkizhangu</h3>
+            <p>Sold per piece or per packet.</p>
+            <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20Panangkizhangu" target="_blank" rel="noopener">Order now</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PRICE LIST: edit rows here -->
+    <section id="prices">
+      <h2>Price List</h2>
+      <p class="lead">Sample prices for illustration only. Please confirm today's price and availability with us.</p>
+      <div class="tbl">
+        <table>
+          <tr><th>Product Name</th><th>Quantity</th><th>Price</th><th>Availability</th></tr>
+          <tr><td>Nungu</td><td>Per piece</td><td>₹12</td><td>Summer season</td></tr>
+          <tr><td>Nungu</td><td>Packet of 6</td><td>₹60</td><td>Summer season</td></tr>
+          <tr><td>Pathaneer</td><td>1 litre</td><td>₹120</td><td>Seasonal</td></tr>
+          <tr><td>Karupatti</td><td>250 g</td><td>₹110</td><td>Available</td></tr>
+          <tr><td>Karupatti</td><td>500 g</td><td>₹210</td><td>Available</td></tr>
+          <tr><td>Karupatti</td><td>1 kg</td><td>₹400</td><td>Available</td></tr>
+          <tr><td>Panangkizhangu</td><td>Per piece</td><td>₹10</td><td>Seasonal</td></tr>
+          <tr><td>Panangkizhangu</td><td>Packet of 10</td><td>₹80</td><td>Seasonal</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="alt">
+      <h2>Gallery</h2>
+      <div class="grid gal">
+        <div class="ph " style="--i:var(--farm)" role="img" aria-label="Palm tree farms"><span>Palm tree farms</span></div>
+        <div class="ph " style="--i:var(--nungu)" role="img" aria-label="Fresh Nungu"><span>Fresh Nungu</span></div>
+        <div class="ph " style="--i:var(--pathaneer)" role="img" aria-label="Pathaneer collection"><span>Pathaneer collection</span></div>
+        <div class="ph " style="--i:var(--karupatti)" role="img" aria-label="Karupatti"><span>Karupatti</span></div>
+        <div class="ph " style="--i:var(--kizhangu)" role="img" aria-label="Panangkizhangu"><span>Panangkizhangu</span></div>
+        <div class="ph " style="--i:var(--juice)" role="img" aria-label="Nungu juice"><span>Nungu juice</span></div>
+        <div class="ph " style="--i:var(--fruit)" role="img" aria-label="Young palm fruit"><span>Young palm fruit</span></div>
+        <div class="ph " style="--i:var(--shop)" role="img" aria-label="LS Juice Shop"><span>LS Juice Shop</span></div>
+      </div>
+    </section>
+
+    <!-- LOCATION: edit address and replace q= in the map link -->
+    <section id="location" class="two">
+      <div>
+        <h2>Visit Our LS Juice Shop</h2>
+        <p><b>LS Juice Shop</b><br>Address: [Door no., street, town, PIN], Tamil Nadu<br>Open: 8:00 AM – 8:00 PM, all days (sample)<br>Phone: <a href="tel:+910000000000">+91 00000 00000</a></p>
+        <br>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tamil+Nadu" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+      <iframe title="Shop location map" loading="lazy" src="https://www.google.com/maps?q=Tamil+Nadu&amp;output=embed"></iframe>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="dark">
+      <h2>Contact Us</h2>
+      <p><b>LS Juice Shop</b><br>Address: [Door no., street, town, PIN], Tamil Nadu<br>Open: 8:00 AM – 8:00 PM, all days (sample)<br>Phone: <a href="tel:+910000000000">+91 00000 00000</a></p>
+      <p>WhatsApp: +91 00000 00000<br>Instagram: <a href="https://instagram.com/your_shop_id">@your_shop_id</a></p>
+      <br>
+      <a class="btn" href="https://wa.me/910000000000?text=Hello%20LS%20Juice%20Shop%2C%20I%20would%20like%20to%20order%20from%20LS%20Juice%20Shop" target="_blank" rel="noopener">WhatsApp Order</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="grid">
+        <div>
+          <h3>LS JUICE SHOP</h3>
+          <p>Natural Palm Products | Fresh Juices | Traditional Taste</p>
+        </div>
+        <div>
+          <h3>Quick links</h3>
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#products">Our Products</a>
+          <a href="#juices">Fresh Juices</a>
+          <a href="#raw">Raw Products</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#location">Location</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+        <div>
+          <h3>Products</h3>
+          <a href="#products">Nungu</a>
+          <a href="#products">Pathaneer</a>
+          <a href="#products">Karupatti</a>
+          <a href="#products">Panangkizhangu</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href="tel:+910000000000">+91 00000 00000</a>
+          <a href="https://instagram.com/your_shop_id">Instagram</a>
+          <a href="https://facebook.com/your_page">Facebook</a>
+          <a href="https://wa.me/910000000000?text=Hello">WhatsApp</a>
+        </div>
+      </div>
+      <p style="margin-top:30px;font-size:.8rem">© 2026 LS Juice Shop. All rights reserved.<br>Photos from Wikimedia Commons (author and licence on each file page): <a href="https://commons.wikimedia.org/wiki/File:Chestnut_in_Guntur.jpg">nungu</a>, <a href="https://commons.wikimedia.org/wiki/File:Palmyra_palm_fruits_on_sale_01.jpg">market</a>, <a href="https://commons.wikimedia.org/wiki/File:A_bunch_of_young_palmyra_fruit_%28%E0%AE%A8%E0%AF%81%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%81%29.jpg">fruit</a>, <a href="https://commons.wikimedia.org/wiki/File:Asian_palmyra_%28Borassus_flabellifer%29.JPG">farm</a>, <a href="https://commons.wikimedia.org/wiki/File:Palmyra_Jaggery_of_Tamilnadu.jpg">karupatti</a>, <a href="https://commons.wikimedia.org/wiki/File:Palm_root-edible%2CTamilNadu215.JPG">kizhangu</a>.</p>
+    </footer>
+    <a class="float" href="https://wa.me/910000000000?text=Hello" target="_blank" rel="noopener">WhatsApp</a>
+  </body>
+</html>
